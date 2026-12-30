@@ -1026,8 +1026,8 @@ steps:
         flowId: "flow-02-visualize",
         entryState: "Typed Analytical Table from DataMend Lab",
         guardCondition: "Classify variables by Stevens scale (Nominal, Ordinal, Interval, Ratio) & run 15-point graphical honesty linter",
-        happyPath: "Select aligned positional encoding → Render Raincloud (half-violin + boxplot + jitter) → Export publication SVG",
-        failureBranch: "User selects Dynamite Bar Chart of Means for Cohort B (Mean = 50.0) → Honesty Linter flags bimodal responder split (peaks at 28 and 72) → Auto-recommend Raincloud reveal",
+        happyPath: "Select aligned positional encoding → Render Grouped Boxplot with Jittered Points → Export publication SVG",
+        failureBranch: "User selects Dynamite Bar Chart of Means for Cohort B (Mean = 50.0) → Honesty Linter flags bimodal responder split (peaks at 28 and 72) → Auto-recommend a box + jitter view",
         sandboxActionLabel: "Simulate Bar-of-Means Failure in Hero Sandbox ⚡",
         emptyState: "Select measurement scales (Nominal, Ordinal, Interval, Ratio) or load Same-Mean Trio preset.",
         loadingState: "Kernel density estimation (KDE) and Cleveland-McGill perceptual accuracy ranking.",
@@ -1526,7 +1526,7 @@ steps:
         primaryApp: "resamplelab",
         companionApp: "visualgrammar",
         why: "Normal-theory x̄ ± 1.96·SE intervals fail when data are skewed or heavy-tailed. ResampleLab runs 10,000-replicate bootstrap and permutation simulations including Efron's BCa correction.",
-        handoff: "Pair your ResampleLab BCa confidence interval table with a Raincloud distribution export from VisualGrammar."
+        handoff: "Pair your ResampleLab BCa confidence interval table with a boxplot distribution export from VisualGrammar."
       },
       {
         id: "forecast",
@@ -1876,8 +1876,8 @@ steps:
         title: "Workflow A · End-to-End Observational Cohort Pipeline",
         appIds: ["datamend-lab", "visualgrammar", "resamplelab"],
         badges: ["01 DataMend Lab", "02 VisualGrammar", "04 ResampleLab"],
-        artifactChain: "Raw clinical CSV → Validated UTF-8 CSV + pipeline.json → Raincloud SVG → 10,000-draw BCa CI table",
-        desc: "Audit raw clinical/survey exports in DataMend Lab (recoding -999 sentinels and normalizing ISO-8601 dates), inspect multi-group distributions with Raincloud plots in VisualGrammar, and compute 10,000-replicate BCa bootstrap confidence intervals in ResampleLab."
+        artifactChain: "Raw clinical CSV → Validated UTF-8 CSV + recipe JSON → Boxplot SVG → 10,000-draw BCa CI table",
+        desc: "Audit raw clinical/survey exports in DataMend Lab (recoding -999 sentinels and normalizing ISO-8601 dates), inspect multi-group distributions with jittered boxplots in VisualGrammar, and compute 10,000-replicate BCa bootstrap confidence intervals in ResampleLab."
       },
       {
         id: "wf-regression",
@@ -1975,7 +1975,7 @@ steps:
               <div>
                 <span class="bento-stage-tag">STANDARD 02 · VISUALGRAMMAR</span>
                 <h2 class="bento-title" style="margin-top:0.45rem;">Prohibition of Truncated Bars</h2>
-                <p class="bento-summary" style="margin-top:0.45rem;">Bar charts encoding magnitude must anchor at zero. Group comparisons default to Raincloud or Box + Jitter encodings ranked by Cleveland–McGill (Cleveland-McGill) perceptual hierarchy to expose multi-modal clusters.</p>
+                <p class="bento-summary" style="margin-top:0.45rem;">Bar charts encoding magnitude must anchor at zero. Group comparisons default to Box + Jitter encodings ranked by Cleveland–McGill (Cleveland-McGill) perceptual hierarchy to expose multi-modal clusters.</p>
               </div>
               <div class="bento-footer">
                 <a href="https://rkohnmn.github.io/visualgrammar/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Verify in VisualGrammar ↗</a>
