@@ -4417,6 +4417,12 @@ steps:
 
       // 1. Numeric x Numeric Scatterplot + OLS Fit + Non-Linear Binned Curve
       if (pair.family === "numeric_numeric") {
+        // Title, statistics and legend each get their own line so they never overlap.
+        const W = 560;
+        const H = 340;
+        const padT = 76;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
         const pts = pair.points || [];
         const xs = pts.map(p => p.x);
         const ys = pts.map(p => p.y);
@@ -4448,16 +4454,13 @@ steps:
         `).join("");
 
         return `
-          <svg id="compass-pair-svg" width="100%" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bivariate scatterplot of ${escapeHtml(pair.yVar)} by ${escapeHtml(pair.xVar)}">
+          <svg id="compass-pair-svg" width="100%" style="height:auto;display:block" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bivariate scatterplot of ${escapeHtml(pair.yVar)} by ${escapeHtml(pair.xVar)}">
             <rect x="0" y="0" width="${W}" height="${H}" rx="8" fill="#0B0D11"/>
             <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#2D3545" stroke-width="1"/>
             <line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="#2D3545" stroke-width="1"/>
-            <text x="${padL + 8}" y="${padT - 8}" fill="#E5E7EB" font-family="IBM Plex Mono, monospace" font-size="11">
-              Y: ${escapeHtml(pair.yVar)} vs X: ${escapeHtml(pair.xVar)} · Pearson r = ${pair.pearsonR.toFixed(3)} · Spearman ρ = ${pair.spearmanRho.toFixed(3)} (n=${pair.validN})
-            </text>
-            <text x="${W - padR}" y="${padT - 8}" text-anchor="end" fill="#9CA3AF" font-family="IBM Plex Mono, monospace" font-size="10">
-              -- OLS Linear Fit (Cobalt) | — Binned Trend (Amber)
-            </text>
+            <text x="16" y="22" fill="#F9FAFB" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">${escapeHtml(pair.yVar)} vs ${escapeHtml(pair.xVar)}</text>
+            <text x="16" y="40" fill="#D1D5DB" font-family="IBM Plex Mono, monospace" font-size="11">Pearson r = ${pair.pearsonR.toFixed(3)} · Spearman ρ = ${pair.spearmanRho.toFixed(3)} (n=${pair.validN})</text>
+            <text x="16" y="58" font-family="IBM Plex Mono, monospace" font-size="11"><tspan fill="#60A5FA">- - OLS linear fit</tspan>${binnedPoly ? `<tspan dx="18" fill="#F59E0B">— Binned trend</tspan>` : ""}</text>
             ${olsLine}
             ${binnedPoly}
             ${circles}
