@@ -47,7 +47,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .compass-panel select { max-width: 100%; }
 .compass-panel svg { max-width: 100%; height: auto; }
 #compass-active-svg-stage { overflow-x: auto; }
-#compass-active-svg-stage svg { min-width: 600px; }
+@media (max-width: 700px) { #compass-active-svg-stage { overflow-x: auto; } #compass-active-svg-stage svg { min-width: 520px; } }
 .profile-summary-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: center; }
 .numeric-summary-cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; overflow-wrap: anywhere; }
 .profile-summary-grid > * { min-width: 0; }
