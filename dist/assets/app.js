@@ -86,7 +86,7 @@ const SCREENSHOT_DATA_URIS = SCREENSHOTS;
         inputArtifact: "Raw messy CSV/TSV (mixed dates, sentinel -999s, duplicate composite keys)",
         outputArtifact: "Validated UTF-8 CSV + deterministic pipeline.json transformation recipe",
         hotspots: [
-          { label: "① Schema & Health Ribbon", detail: "Profiles 1,420 rows × 9 columns immediately on load, flagging 38 sentinel missing codes (-999 / 'N/A') and 14 non-ISO date strings." },
+          { label: "① Schema & Health Ribbon", detail: "Profiles rows and columns immediately on load, flagging sentinel missing codes (-999 / 'N/A') and non-ISO date strings." },
           { label: "② Before → After Cell Diff", detail: "Highlights every mutated cell side-by-side in emerald (#0F6E56) and vermilion (#D9381E) so zero rows are altered invisibly." },
           { label: "③ Reproducible Recipe Log", detail: "Exports the exact 4-step transformation sequence as portable JSON, Tidyverse R pipes, or Python Pandas code." }
         ],
@@ -914,10 +914,10 @@ df_clean &lt;- df_raw |&gt;
 
       teleEl.innerHTML = `
         <div class="telemetry-cell"><span class="telemetry-label">Pipeline State</span><span class="telemetry-val ${clean?'good':'alert'}">${clean ? 'VALIDATED' : 'RAW UNCLEAN'}</span></div>
-        <div class="telemetry-cell"><span class="telemetry-label">Sentinel -999s</span><span class="telemetry-val ${clean?'good':'alert'}">${clean ? '0 (Recoded NA)' : '38 Active!'}</span></div>
+        <div class="telemetry-cell"><span class="telemetry-label">Sentinel -999s</span><span class="telemetry-val ${clean?'good':'alert'}">${clean ? '0 (Recoded NA)' : '1 Active!'}</span></div>
         <div class="telemetry-cell"><span class="telemetry-label">Date Standard</span><span class="telemetry-val">${clean ? '100% ISO-8601' : '3 Mixed Formats'}</span></div>
-        <div class="telemetry-cell"><span class="telemetry-label">Duplicate Keys</span><span class="telemetry-val">${clean ? '0 (Resolved)' : '12 Rows'}</span></div>
-        <div class="telemetry-cell"><span class="telemetry-label">Corrupted Mean</span><span class="telemetry-val ${clean?'good':'alert'}">${clean ? '127.8 mmHg' : '-142.6 mmHg'}</span></div>
+        <div class="telemetry-cell"><span class="telemetry-label">Duplicate Keys</span><span class="telemetry-val">${clean ? '0 (Resolved)' : '1 Row'}</span></div>
+        <div class="telemetry-cell"><span class="telemetry-label">Corrupted Mean</span><span class="telemetry-val ${clean?'good':'alert'}">${clean ? '127.8 mmHg' : '-154.9 mmHg'}</span></div>
         <div class="telemetry-cell"><span class="telemetry-label">Recipe Export</span><span class="telemetry-val good">JSON / R / Py</span></div>
       `;
     }
@@ -1064,14 +1064,14 @@ df_clean &lt;- df_raw |&gt;
     const USER_FLOW_SPECS = {
       "datamend-lab": {
         flowId: "flow-01-prepare",
-        entryState: "Raw CSV/TSV Upload (1,420 rows × 9 cols)",
+        entryState: "Raw CSV/TSV Upload",
         guardCondition: "Check UTF-8 encoding, header uniqueness, and sentinel patterns (-999, 'N/A', 'NULL')",
         happyPath: "All columns parsed → 4-step deterministic AST recipe applied → Validated CSV + pipeline.json exported to VisualGrammar",
-        failureBranch: "38 cells contain sentinel -999 (corrupting SBP mean to -142.6 mmHg) & 12 duplicate PT-IDs → Quarantine rows in Cell Diff Ledger → Recode -999 to explicit NA before export",
+        failureBranch: "1 cell contains sentinel -999 (corrupting SBP mean to -154.9 mmHg) & 1 duplicate PT-ID row → Quarantine rows in Cell Diff Ledger → Recode -999 to explicit NA before export",
         sandboxActionLabel: "Simulate -999 Sentinel Failure in Hero Sandbox ⚡",
         emptyState: "Drop CSV/TSV or load 3 clinical/economic benchmark tables (zero network upload).",
         loadingState: "Streaming deterministic row parser with SHA-256 column checksum calculation.",
-        warningState: "Highlights 38 sentinel -999 cells in vermilion (#D9381E) and blocks un-audited export.",
+        warningState: "Highlights sentinel -999 cells in vermilion (#D9381E) and blocks un-audited export.",
         verifiedState: "100% ISO-8601 dates, 0 duplicate keys, bit-reproducible R/Python/JSON recipe ready.",
         yamlSpec: `flow: stage_01_datamend_hygiene
 actor: research_analyst
