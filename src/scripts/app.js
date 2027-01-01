@@ -3476,7 +3476,7 @@ steps:
             ? `<span style="color:var(--accent-vermilion);">Undefined (Zero Var)</span>`
             : (item.hasNonlinearSignal
                 ? `r = ${item.pearsonR.toFixed(2)} · <strong style="color:var(--accent-vermilion);">Curved η²=${item.binnedEtaSq.toFixed(2)}</strong>`
-                : `Pearson r = <strong>${item.pearsonR.toFixed(2)}</strong> · ρ = ${item.spearmanRho.toFixed(2)}`);
+                : `Pearson r = <strong>${item.pearsonR.toFixed(2)}</strong> · ρ = ${item.spearmanRho !== null ? item.spearmanRho.toFixed(2) : "n/a"}`);
           rowsHtml.push(`
             <div style="display:flex;justify-content:space-between;align-items:center;padding:0.42rem 0;border-bottom:1px solid var(--border-hairline);font-size:0.8rem;gap:0.5rem;flex-wrap:wrap;">
               <span><strong>${escapeHtml(item.variable)}</strong> <span class="compass-type-badge">Numeric</span></span>
@@ -4459,7 +4459,7 @@ steps:
             <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#2D3545" stroke-width="1"/>
             <line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="#2D3545" stroke-width="1"/>
             <text x="16" y="22" fill="#F9FAFB" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">${escapeHtml(pair.yVar)} vs ${escapeHtml(pair.xVar)}</text>
-            <text x="16" y="40" fill="#D1D5DB" font-family="IBM Plex Mono, monospace" font-size="11">Pearson r = ${pair.pearsonR.toFixed(3)} · Spearman ρ = ${pair.spearmanRho.toFixed(3)} (n=${pair.validN})</text>
+            <text x="16" y="40" fill="#D1D5DB" font-family="IBM Plex Mono, monospace" font-size="11">Pearson r = ${pair.pearsonR.toFixed(3)} · Spearman ρ = ${pair.spearmanRho !== null ? pair.spearmanRho.toFixed(3) : "n/a"} (n=${pair.validN})</text>
             <text x="16" y="58" font-family="IBM Plex Mono, monospace" font-size="11"><tspan fill="#60A5FA">- - OLS linear fit</tspan>${binnedPoly ? `<tspan dx="18" fill="#F59E0B">— Binned trend</tspan>` : ""}</text>
             ${olsLine}
             ${binnedPoly}

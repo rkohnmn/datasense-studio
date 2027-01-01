@@ -50,10 +50,10 @@
 
   const SENTINEL_MISSING_TOKENS = new Set([
     '', 'na', 'n/a', 'null', 'none', 'nan', 'nil', 'missing', 'undefined',
-    '-', '--', '?', '.', '-999', '-999.0', '-99', '9999', '99999'
+    '-', '--', '?', '.', '-999', '-999.0', '-99'
   ]);
 
-  const NUMERIC_SENTINELS = new Set(['-999', '-999.0', '-99', '9999', '99999']);
+  const NUMERIC_SENTINELS = new Set(['-999', '-999.0', '-99']);
 
   const KNOWN_ORDINAL_SETS = [
     ['low', 'medium', 'high'],
@@ -766,7 +766,10 @@
     if (isLeadingZeroString(str)) {
       return { isNumeric: false, isLeadingZeroId: true, isNonFinite: false, isUnitContaminated: false, raw: str };
     }
-    const normalized = str.replace(/,/g, '');
+    // Only treat commas as thousands separators (1,234 or 1,234.56). Blindly
+    // stripping every comma turns European decimals such as "1,23" into 123.
+    const thousandsGrouped = /^[+-]?\d{1,3}(,\d{3})+(\.\d+)?([eE][+-]?\d+)?$/.test(str);
+    const normalized = thousandsGrouped ? str.replace(/,/g, '') : str;
     if (/^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(normalized)) {
       const num = Number(normalized);
       if (Number.isFinite(num)) {
@@ -875,6 +878,14 @@
       return { isTemporal: false, isInvalidDate: true, raw: str };
     }
     return { isTemporal: false };
+  }
+
+  function formatTemporalIso(tCheck) {
+    const iso = new Date(tCheck.epochMs).toISOString();
+    if (tCheck.kind === 'datetime') {
+      return iso.replace(/\.\d{3}Z$/, 'Z');
+    }
+    return iso.slice(0, 10);
   }
 
   function isDurationToken(rawStr) {
@@ -2809,7 +2820,7 @@
         } else if (opts.repairInvalidDates && prof && (prof.roleFamily === 'temporal' || prof.diagnostics.invalidDateCount > 0)) {
           const tCheck = parseTemporalToken(trimmed);
           if (tCheck.isTemporal) {
-            const iso = new Date(tCheck.epochMs).toISOString().slice(0, 10);
+            const iso = formatTemporalIso(tCheck);
             if (iso !== trimmed) datesRepaired++;
             val = iso;
           } else if (tCheck.isInvalidDate) {
