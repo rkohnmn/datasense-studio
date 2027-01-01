@@ -81,10 +81,10 @@ const SCREENSHOT_DATA_URIS = SCREENSHOTS;
         shortDesc: "Deterministic data auditing, schema inference, sentinel missingness recoding, and cell-level diff pipelines with reproducible JSON/R export.",
         heroPrompt: "Toggle between the raw messy clinical ledger and the audited 4-step pipeline on the right to see how sentinel codes (-999) and mixed dates are repaired without silent row drops.",
         questionAnswered: "Are hidden formatting inconsistencies, sentinel missing codes (-999), or duplicate keys silently corrupting my downstream analysis?",
-        engineSpec: "Deterministic AST transformation log · SHA-256 column checksums · Tidyverse R / Pandas / JSON recipe export",
+        engineSpec: "Deterministic AST transformation log · Dataset fingerprints · Tidyverse R / Pandas / JSON recipe export",
         whenToLaunch: "Before running any visualization, regression, or time-series model on raw CSV/TSV exports.",
         inputArtifact: "Raw messy CSV/TSV (mixed dates, sentinel -999s, duplicate composite keys)",
-        outputArtifact: "Validated UTF-8 CSV + deterministic pipeline.json transformation recipe",
+        outputArtifact: "Validated UTF-8 CSV + deterministic JSON transformation recipe",
         hotspots: [
           { label: "① Schema & Health Ribbon", detail: "Profiles rows and columns immediately on load, flagging sentinel missing codes (-999 / 'N/A') and non-ISO date strings." },
           { label: "② Before → After Cell Diff", detail: "Highlights every mutated cell side-by-side in emerald (#0F6E56) and vermilion (#D9381E) so zero rows are altered invisibly." },
@@ -138,20 +138,20 @@ const SCREENSHOT_DATA_URIS = SCREENSHOTS;
         liveWebsiteUrl: "https://rkohnmn.github.io/quartetlab/",
         repositoryUrl: "https://github.com/rkohnmn/quartetlab",
         accent: "#D9381E",
-        shortDesc: "Interactive bivariate synthesis, exact-moment preservation, real-time OLS vs. Theil-Sen robustness, Leverage (hᵢᵢ), and Cook's Distance diagnostics.",
+        shortDesc: "Interactive bivariate synthesis, exact-moment preservation, real-time OLS, Leverage (hᵢᵢ), and Cook's Distance diagnostics.",
         heroPrompt: "Drag any point on the live scatter plot (or click the Anscombe & Datasaurus presets) to watch OLS slope, 95% CI bands, Cook's Distance, and residuals update as you move points.",
         questionAnswered: "Do my correlation (r), slope (β₁), and R² reflect genuine linear structure, or are they distorted by quadratic curvature or a single high-leverage outlier?",
-        engineSpec: "Simulated Annealing Moment-Preserving Perturbation + Real-Time OLS / Theil-Sen / Cook's D Matrix",
+        engineSpec: "Exact-Moment Projection (Gram-Schmidt Rescaling) + Real-Time OLS / Cook's D Diagnostics",
         whenToLaunch: "Whenever reporting a bivariate correlation, linear regression, or investigating high-leverage outliers.",
         inputArtifact: "Continuous X/Y pairs or classical benchmark quartets",
         outputArtifact: "Diagnostic residual table + outlier-flagged bivariate CSV",
         hotspots: [
           { label: "① Synchronized Quartet Matrix", detail: "Displays four distinct bivariate geometries locking identical summary statistics (x̄ = 9.00, ȳ = 7.50, r = 0.816, R² = 0.667)." },
-          { label: "② Cook's Distance Leverage Halo", detail: "Flags observations where Dᵢ > 4/n in vermilion (#D9381E) and overlays robust Theil-Sen median-slope estimators." },
+          { label: "② Cook's Distance Leverage Halo", detail: "Flags observations where Dᵢ > 4/n in vermilion (#D9381E)." },
           { label: "③ Residuals vs. Fitted Quartet", detail: "Exposes parabolic curvature and leverage distortion that scalar R² completely misses." }
         ],
         capabilities: [
-          "Live point dragging with instant OLS & robust regression updates",
+          "Live point dragging with instant OLS regression updates",
           "Exact-moment locking (mean, SD, and Pearson r held constant)",
           "Observation-level Leverage (hᵢᵢ) and Cook's Distance (Dᵢ) flagging",
           "Synchronized Residuals vs. Fitted and Q-Q diagnostic subplots",
@@ -1070,7 +1070,7 @@ df_clean &lt;- df_raw |&gt;
         failureBranch: "1 cell contains sentinel -999 (corrupting SBP mean to -154.9 mmHg) & 1 duplicate PT-ID row → Quarantine rows in Cell Diff Ledger → Recode -999 to explicit NA before export",
         sandboxActionLabel: "Simulate -999 Sentinel Failure in Hero Sandbox ⚡",
         emptyState: "Drop CSV/TSV or load 3 clinical/economic benchmark tables (zero network upload).",
-        loadingState: "Streaming deterministic row parser with SHA-256 column checksum calculation.",
+        loadingState: "Streaming deterministic row parser with dataset fingerprinting.",
         warningState: "Highlights sentinel -999 cells in vermilion (#D9381E) and blocks un-audited export.",
         verifiedState: "100% ISO-8601 dates, 0 duplicate keys, bit-reproducible R/Python/JSON recipe ready.",
         yamlSpec: `flow: stage_01_datamend_hygiene
@@ -1095,8 +1095,8 @@ steps:
         flowId: "flow-02-visualize",
         entryState: "Typed Analytical Table from DataMend Lab",
         guardCondition: "Classify variables by Stevens scale (Nominal, Ordinal, Interval, Ratio) & run 15-point graphical honesty linter",
-        happyPath: "Select aligned positional encoding → Render Raincloud (half-violin + boxplot + jitter) → Export publication SVG",
-        failureBranch: "User selects Dynamite Bar Chart of Means for Cohort B (Mean = 50.0) → Honesty Linter flags bimodal responder split (peaks at 28 and 72) → Auto-recommend Raincloud reveal",
+        happyPath: "Select aligned positional encoding → Render Grouped Boxplot with Jittered Points → Export publication SVG",
+        failureBranch: "User selects Dynamite Bar Chart of Means for Cohort B (Mean = 50.0) → Honesty Linter flags bimodal responder split (peaks at 28 and 72) → Auto-recommend a box + jitter view",
         sandboxActionLabel: "Simulate Bar-of-Means Failure in Hero Sandbox ⚡",
         emptyState: "Select measurement scales (Nominal, Ordinal, Interval, Ratio) or load Same-Mean Trio preset.",
         loadingState: "Kernel density estimation (KDE) and Cleveland-McGill perceptual accuracy ranking.",
@@ -1595,7 +1595,7 @@ steps:
         primaryApp: "resamplelab",
         companionApp: "visualgrammar",
         why: "Normal-theory x̄ ± 1.96·SE intervals fail when data are skewed or heavy-tailed. ResampleLab runs 10,000-replicate bootstrap and permutation simulations including Efron's BCa correction.",
-        handoff: "Pair your ResampleLab BCa confidence interval table with a Raincloud distribution export from VisualGrammar."
+        handoff: "Pair your ResampleLab BCa confidence interval table with a boxplot distribution export from VisualGrammar."
       },
       {
         id: "forecast",
@@ -1945,8 +1945,8 @@ steps:
         title: "Workflow A · End-to-End Observational Cohort Pipeline",
         appIds: ["datamend-lab", "visualgrammar", "resamplelab"],
         badges: ["01 DataMend Lab", "02 VisualGrammar", "04 ResampleLab"],
-        artifactChain: "Raw clinical CSV → Validated UTF-8 CSV + pipeline.json → Raincloud SVG → 10,000-draw BCa CI table",
-        desc: "Audit raw clinical/survey exports in DataMend Lab (recoding -999 sentinels and normalizing ISO-8601 dates), inspect multi-group distributions with Raincloud plots in VisualGrammar, and compute 10,000-replicate BCa bootstrap confidence intervals in ResampleLab."
+        artifactChain: "Raw clinical CSV → Validated UTF-8 CSV + recipe JSON → Boxplot SVG → 10,000-draw BCa CI table",
+        desc: "Audit raw clinical/survey exports in DataMend Lab (recoding -999 sentinels and normalizing ISO-8601 dates), inspect multi-group distributions with jittered boxplots in VisualGrammar, and compute 10,000-replicate BCa bootstrap confidence intervals in ResampleLab."
       },
       {
         id: "wf-regression",
@@ -2044,7 +2044,7 @@ steps:
               <div>
                 <span class="bento-stage-tag">STANDARD 02 · VISUALGRAMMAR</span>
                 <h2 class="bento-title" style="margin-top:0.45rem;">Prohibition of Truncated Bars</h2>
-                <p class="bento-summary" style="margin-top:0.45rem;">Bar charts encoding magnitude must anchor at zero. Group comparisons default to Raincloud or Box + Jitter encodings ranked by Cleveland–McGill (Cleveland-McGill) perceptual hierarchy to expose multi-modal clusters.</p>
+                <p class="bento-summary" style="margin-top:0.45rem;">Bar charts encoding magnitude must anchor at zero. Group comparisons default to Box + Jitter encodings ranked by Cleveland–McGill (Cleveland-McGill) perceptual hierarchy to expose multi-modal clusters.</p>
               </div>
               <div class="bento-footer">
                 <a href="https://rkohnmn.github.io/visualgrammar/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Verify in VisualGrammar ↗</a>
@@ -3545,7 +3545,7 @@ steps:
             ? `<span style="color:var(--accent-vermilion);">Undefined (Zero Var)</span>`
             : (item.hasNonlinearSignal
                 ? `r = ${item.pearsonR.toFixed(2)} · <strong style="color:var(--accent-vermilion);">Curved η²=${item.binnedEtaSq.toFixed(2)}</strong>`
-                : `Pearson r = <strong>${item.pearsonR.toFixed(2)}</strong> · ρ = ${item.spearmanRho.toFixed(2)}`);
+                : `Pearson r = <strong>${item.pearsonR.toFixed(2)}</strong> · ρ = ${item.spearmanRho !== null ? item.spearmanRho.toFixed(2) : "n/a"}`);
           rowsHtml.push(`
             <div style="display:flex;justify-content:space-between;align-items:center;padding:0.42rem 0;border-bottom:1px solid var(--border-hairline);font-size:0.8rem;gap:0.5rem;flex-wrap:wrap;">
               <span><strong>${escapeHtml(item.variable)}</strong> <span class="compass-type-badge">Numeric</span></span>
@@ -4528,7 +4528,7 @@ steps:
             <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#2D3545" stroke-width="1"/>
             <line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="#2D3545" stroke-width="1"/>
             <text x="16" y="22" fill="#F9FAFB" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">${escapeHtml(pair.yVar)} vs ${escapeHtml(pair.xVar)}</text>
-            <text x="16" y="40" fill="#D1D5DB" font-family="IBM Plex Mono, monospace" font-size="11">Pearson r = ${pair.pearsonR.toFixed(3)} · Spearman ρ = ${pair.spearmanRho.toFixed(3)} (n=${pair.validN})</text>
+            <text x="16" y="40" fill="#D1D5DB" font-family="IBM Plex Mono, monospace" font-size="11">Pearson r = ${pair.pearsonR.toFixed(3)} · Spearman ρ = ${pair.spearmanRho !== null ? pair.spearmanRho.toFixed(3) : "n/a"} (n=${pair.validN})</text>
             <text x="16" y="58" font-family="IBM Plex Mono, monospace" font-size="11"><tspan fill="#60A5FA">- - OLS linear fit</tspan>${binnedPoly ? `<tspan dx="18" fill="#F59E0B">— Binned trend</tspan>` : ""}</text>
             ${olsLine}
             ${binnedPoly}

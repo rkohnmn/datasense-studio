@@ -162,6 +162,32 @@ class TestProductRegistryAndBuildArchitecture(unittest.TestCase):
             self.assertIn('"SoftwareApplication"', html_text)
             self.assertIn('"ItemList"', html_text)
 
+    def test_committed_build_matches_authoritative_sources(self):
+        source_engine = (REPO_ROOT / "compass" / "compass_engine.js").read_text(encoding="utf-8")
+        dist_engine = (REPO_ROOT / "dist" / "assets" / "compass_engine.js").read_text(encoding="utf-8")
+        root_engine = (REPO_ROOT / "assets" / "compass_engine.js").read_text(encoding="utf-8")
+        self.assertEqual(source_engine, dist_engine, "dist/assets/compass_engine.js is stale; run npm run build")
+        self.assertEqual(source_engine, root_engine, "assets/compass_engine.js is stale; run npm run build")
+
+        source_app = (
+            (REPO_ROOT / "src" / "scripts" / "handoff-protocol.js").read_text(encoding="utf-8")
+            + "\n"
+            + (REPO_ROOT / "src" / "scripts" / "app.js").read_text(encoding="utf-8")
+        )
+        dist_app = (REPO_ROOT / "dist" / "assets" / "app.js").read_text(encoding="utf-8")
+        marker = "const SCREENSHOT_DATA_URIS = SCREENSHOTS;\n"
+        marker_at = dist_app.find(marker)
+        self.assertNotEqual(marker_at, -1, "dist/assets/app.js is missing the static asset header")
+        built_app = dist_app[marker_at + len(marker):].lstrip("\n")
+        self.assertEqual(source_app, built_app, "dist/assets/app.js is stale; run npm run build")
+        self.assertEqual(
+            dist_app,
+            (REPO_ROOT / "assets" / "app.js").read_text(encoding="utf-8"),
+            "assets/app.js is stale; run npm run build",
+        )
+        self.assertIn("escapeCSVCell", dist_engine)
+        self.assertIn("MALFORMED_CSV_QUOTES", dist_engine)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
